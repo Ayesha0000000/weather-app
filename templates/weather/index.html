@@ -1,0 +1,95 @@
+{% extends 'weather/base.html' %}
+
+{% block content %}
+<div class="weather-app animate__animated animate__fadeInUp">
+    <h1 class="app-title">
+        <i class="fas fa-cloud-sun"></i>
+        Weather App
+    </h1>
+    
+    <!-- Search Form -->
+    <div class="search-container">
+        <form id="weather-form" class="search-form">
+            {% csrf_token %}
+            <div class="input-group">
+                <input type="text" 
+                       id="city-input" 
+                       name="city" 
+                       placeholder="Enter city name..."
+                       required
+                       autocomplete="off">
+                <button type="submit" class="search-btn">
+                    <i class="fas fa-search"></i>
+                </button>
+            </div>
+        </form>
+    </div>
+    
+    <!-- Loading Spinner -->
+    <div id="loading" class="loading hidden">
+        <i class="fas fa-spinner fa-spin"></i>
+        <p>Getting weather data...</p>
+    </div>
+    
+    <!-- Error Message -->
+    <div id="error-message" class="error-message hidden">
+        <i class="fas fa-exclamation-triangle"></i>
+        <p id="error-text"></p>
+    </div>
+    
+    <!-- Weather Result -->
+    <div id="weather-result" class="weather-result hidden">
+        <div class="weather-card">
+            <div class="weather-header">
+                <h2 id="city-name"></h2>
+                <img id="weather-icon" src="" alt="Weather Icon">
+            </div>
+            
+            <div class="temperature">
+                <span id="temp"></span>°C
+                <p id="description"></p>
+            </div>
+            
+            <div class="weather-details">
+                <div class="detail-item">
+                    <i class="fas fa-thermometer-half"></i>
+                    <span>Feels like</span>
+                    <strong id="feels-like"></strong>°C
+                </div>
+                
+                <div class="detail-item">
+                    <i class="fas fa-tint"></i>
+                    <span>Humidity</span>
+                    <strong id="humidity"></strong>%
+                </div>
+                
+                <div class="detail-item">
+                    <i class="fas fa-compress-arrows-alt"></i>
+                    <span>Pressure</span>
+                    <strong id="pressure"></strong> hPa
+                </div>
+                
+                <div class="detail-item">
+                    <i class="fas fa-wind"></i>
+                    <span>Wind Speed</span>
+                    <strong id="wind-speed"></strong> m/s
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Recent Searches -->
+    {% if recent_searches %}
+    <div class="recent-searches">
+        <h3><i class="fas fa-history"></i> Recent Searches</h3>
+        <div class="recent-list">
+            {% for search in recent_searches %}
+            <span class="recent-item" onclick="searchCity('{{ search.city }}')">
+                {{ search.city }}
+            </span>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
